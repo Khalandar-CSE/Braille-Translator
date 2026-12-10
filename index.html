@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Text & Voice → Braille</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-gradient-to-r from-slate-900 via-indigo-900 to-slate-800 min-h-screen text-slate-100">
+  <div class="container mx-auto py-12 px-4">
+    <div class="max-w-3xl mx-auto bg-white/5 rounded-2xl p-8 shadow-2xl backdrop-blur">
+      <h1 class="text-3xl font-extrabold mb-2">Text & Voice → Braille</h1>
+      <p class="text-slate-300 mb-6">Type text or speak using your microphone, convert to Braille and download as PDF.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-4 bg-white/3 rounded-lg">
+          <h2 class="font-semibold mb-2">Text to Braille</h2>
+          <form id="textForm" action="/convert_text" method="post">
+            <textarea name="text_input" id="text_input" rows="8" class="w-full p-3 rounded-md bg-white/5 placeholder:text-slate-400" placeholder="Type something..."></textarea>
+            <div class="mt-3 flex gap-2">
+              <button type="submit" class="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500">Convert Text</button>
+              <button type="button" id="clearText" class="px-4 py-2 rounded-md bg-slate-600 hover:bg-slate-500">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="p-4 bg-white/3 rounded-lg">
+          <h2 class="font-semibold mb-2">Voice to Braille (Live)</h2>
+          <div class="mb-3">
+            <div class="flex items-center gap-3">
+              <button id="micBtn" class="flex items-center gap-2 px-4 py-2 bg-rose-600 rounded-md hover:bg-rose-500">
+                <svg id="micIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 2a2 2 0 00-2 2v6a2 2 0 104 0V4a2 2 0 00-2-2zM5 10a5 5 0 0010 0h-1a4 4 0 11-8 0H5z" clip-rule="evenodd" />
+                </svg>
+                <span id="micLabel">Start Recording</span>
+              </button>
+              <div id="recordingDot" class="hidden h-3 w-3 rounded-full bg-rose-400 animate-pulse"></div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-slate-300 mb-2">Transcribed text</label>
+            <textarea id="voiceText" rows="6" class="w-full p-3 rounded-md bg-white/5" placeholder="Live transcription appears here..." readonly></textarea>
+          </div>
+
+          <div class="mt-3 flex gap-2">
+            <button id="sendVoice" class="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500">Convert Voice</button>
+            <button id="copyVoice" class="px-4 py-2 rounded-md bg-slate-600 hover:bg-slate-500">Copy to Text</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 p-4 bg-white/3 rounded-lg">
+        <h2 class="font-semibold mb-2">Result</h2>
+        <label class="block text-sm text-slate-300 mb-2">Braille output</label>
+        <textarea id="brailleOutput" rows="6" class="w-full p-3 rounded-md bg-white/5" readonly></textarea>
+        <div class="mt-3 flex gap-2">
+          <form id="downloadForm" action="/download_pdf" method="post" class="inline">
+            <input type="hidden" name="braille_text" id="downloadBraille">
+            <input type="hidden" name="title" value="braille_export">
+            <button type="submit" class="px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500">Download PDF</button>
+          </form>
+          <button id="copyBtn" class="px-4 py-2 rounded-md bg-slate-600 hover:bg-slate-500">Copy Braille</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-slate-400 text-sm mt-6">Built with Flask • Tailwind • Web Speech API</p>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

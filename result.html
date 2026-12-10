@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Result - Braille</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <div class="container mx-auto py-12 px-4">
+    <div class="max-w-3xl mx-auto bg-white/5 p-8 rounded-2xl">
+      <h1 class="text-2xl font-bold mb-4">Conversion Result</h1>
+      <p class="mb-2"><strong>Original:</strong></p>
+      <div class="mb-4 p-3 bg-white/5 rounded"><pre>{{ original }}</pre></div>
+      <p class="mb-2"><strong>Braille:</strong></p>
+      <div class="mb-4 p-3 bg-white/5 rounded"><pre>{{ braille }}</pre></div>
+      <form action="/download_pdf" method="post">
+        <input type="hidden" name="braille_text" value="{{ braille }}">
+        <input type="hidden" name="title" value="braille_export">
+        <button class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500">Download PDF</button>
+        <a href="/" class="ml-2 px-4 py-2 rounded bg-slate-600">Back</a>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
